@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.vettrack.controller.FormularioController"
+      spacing="12" prefWidth="460" prefHeight="540">
+
+    <padding>
+        <Insets top="18" right="20" bottom="18" left="20"/>
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" text="Registrar Ficha Clínica" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Código Ficha:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="VET-1004" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo Mascota:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" prefWidth="220" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" promptText="Ej. Luna" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Edad (meses):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEdad" promptText="Ej. 12" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Peso (kg):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPeso" promptText="Ej. 8.5" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="220" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Tutor:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <HBox spacing="6" alignment="CENTER_LEFT" GridPane.rowIndex="6" GridPane.columnIndex="1">
+            <ComboBox fx:id="cmbTutor" prefWidth="180"/>
+            <Button text="+" onAction="#abrirNuevoTutor"/>
+        </HBox>
+    </GridPane>
+
+    <VBox fx:id="boxPerro" spacing="8">
+        <Label text="Datos de Perro" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Tamaño:"/>
+            <ComboBox fx:id="cmbTamanoPerro" prefWidth="150"/>
+            <CheckBox fx:id="chkVacuna" text="Vacuna antirrábica al día"/>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="boxGato" spacing="8" visible="false" managed="false">
+        <Label text="Datos de Gato" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Estilo de vida:"/>
+            <ComboBox fx:id="cmbEstiloGato" prefWidth="140"/>
+            <CheckBox fx:id="chkEsterilizado" text="Esterilizado"/>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="boxAve" spacing="8" visible="false" managed="false">
+        <Label text="Datos de Ave Exótica" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Especie:"/>
+            <ComboBox fx:id="cmbEspecieAve" prefWidth="140"/>
+            <CheckBox fx:id="chkJaulaPropia" text="Trae jaula propia"/>
+        </HBox>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cancelar"/>
+        <Button text="Guardar" onAction="#guardar"/>
+    </HBox>
+</VBox>
